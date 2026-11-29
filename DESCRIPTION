@@ -1,11 +1,18 @@
-Package: tdrprojeto
-Title: What the Package Does (One Line, Title Case)
+Package: internacoes
+Title: Internacoes Hospitalares Mensais em Regiao de Saude (2023-205)
 Version: 0.0.0.9000
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person(
+    given = "Ananda Cristina",
+    family = "Diniz Mendes da Silva",
+    role = c("aut", "cre"),
+    email = "anandacdiniz@gmail.com"
+    )
+Description: Pacote R com dados simulados e funcoes para tratamento, conferencias e analise de internacoes hospitalares mensais entre 2023 e 2025 e informacoes cadastrais de unidades hospitalares (codigo, nome, natureza e leitos) em uma regiao de saude.
+License: MIT + file LICENSE
+Language: pt-BR
+Dependes:
+  R (>= 4.1.0)
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
