@@ -29,6 +29,22 @@ processar_internacoes <- function(
     )
   }
 
+  res <- dados_internacoes |>
+    tidyr::pivot_longer(
+      cols = dplyr::all_of(meses_nivel),
+      names_to = "mes",
+      values_to = "internacoes"
+    ) |>
+    dplyr::mutate(
+      mes = factor(.data$mes, levels = meses_nivel),
+      teve_registro = !is.na(.data$internacoes),
+      internacoes = tidyr::replace_na(.data$internacoes, 0)
+    ) |>
+    dplyr::left_join(cadastro, by = "codigo", relationship = "many-to-one") |>
+    dplyr::mutate(medida_relativa = .data$internacoes / .data$leitos)
+
+  new_internacoes_tbl(res)
+
   dados_internacoes |>
     tidyr::pivot_longer(
       cols = dplyr::all_of(meses_nivel),
