@@ -59,7 +59,7 @@ summary.internacoes_tbl <- function(object, ...) {
     dplyr::summarise(
       n_linhas = dplyr::n(),
       meses_sem_registro = sum(
-        if ("teve_registro" %in% names(dplyr::cur_data())) {
+        if ("teve_registro" %in% names(object)) {
           !.data$teve_registro
         } else {
           is.na(.data$internacoes)

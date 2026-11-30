@@ -114,6 +114,6 @@ empilhar_internacoes <- function(
   caminhos |>
    purrr::map(~ ler_internacao(.x)) |>
     purrr::list_rbind(names_to = "origem") |>
-    dplyr::mutate(ano = readr::parse_number(.data$origem)) |>
+    dplyr::mutate(ano = as.integer(stringr::str_extract(basename(.data$origem), "(2023|2024|2025)"))) |>
     dplyr::select(-"origem")
 }
