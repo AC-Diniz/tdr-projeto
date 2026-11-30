@@ -1,0 +1,33 @@
+url: https://AC-Diniz.github.io/tdr-projeto/
+template:
+  bootstrap: 5
+lang: pt
+
+reference:
+  - title: Dados e arquivos brutos
+    contents:
+      - internacoes
+      - caminho_extdata
+  - title: Leitura e arrumação
+    contents:
+      - ler_cadastro
+      - ler_internacao
+      - empilhar_internacoes
+      - processar_internacoes
+      - gerar_conferencia
+      - identificar_unidade_sem_medicao
+  - title: Classe S3 e métodos
+    contents:
+      - print.internacoes_tbl
+      - summary.internacoes_tbl
+      - plot.internacoes_tbl
+  - title: Resumos e indicadores
+    contents:
+      - gerar_resumo_unidade
+      - gerar_resumo_categoria
+      - gerar_tabela_apresentacao
+      - gerar_dados_sazonalidade
+      - gerar_resumo_sazonalidade
+      - gerar_resumo_ano_categoria
+      - calcular_variacao_media_relativa
+      - gerar_extremos_categoria
