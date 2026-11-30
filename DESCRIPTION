@@ -1,5 +1,5 @@
 Package: internacoes
-Title: Internacoes Hospitalares Mensais em Regiao de Saude (2023-205)
+Title: Internacoes Hospitalares Mensais em Regiao de Saude (2023-2025)
 Version: 0.0.0.9000
 Authors@R: 
     person(
@@ -11,7 +11,7 @@ Authors@R:
 Description: Pacote R com dados simulados e funcoes para tratamento, conferencias e analise de internacoes hospitalares mensais entre 2023 e 2025 e informacoes cadastrais de unidades hospitalares (codigo, nome, natureza e leitos) em uma regiao de saude.
 License: MIT + file LICENSE
 Language: pt-BR
-Dependes:
+Depends:
   R (>= 4.1.0)
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
@@ -23,6 +23,8 @@ Imports:
     readr,
     rlang,
     tidyr
-Depends: 
-    R (>= 3.5)
 LazyData: true
+Suggests: 
+    quarto,
+    knitr
+VignetteBuilder: quarto
