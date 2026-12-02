@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="index.html">internacoes</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Alternar de navegação">
@@ -37,6 +37,7 @@
 <li><a class="dropdown-item" href="articles/analise-internacoes.html">Internações nos hospitais de uma região de saúde Unidade de observação: hospital</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -50,8 +51,47 @@
   </div>
 </nav><div class="container template-home">
 <div class="row">
-  <main id="main" class="col-md-9">
-Pacote R com dados simulados e funcoes para tratamento, conferencias e analise de internacoes hospitalares mensais entre 2023 e 2025 e informacoes cadastrais de unidades hospitalares (codigo, nome, natureza e leitos) em uma regiao de saude.
+  <main id="main" class="col-md-9"><div class="section level1">
+<div class="page-header"><h1 id="internacoes">internacoes<a class="anchor" aria-label="anchor" href="#internacoes"></a>
+</h1></div>
+<!-- badges: start -->
+
+<p>O pacote <code>internacoes</code> lê, valida, organiza em formato <em>tidy</em> e calcula resumos descritivos sobre internações hospitalares mensais (2023 a 2025) e informações cadastrais de unidades de saúde (código, nome, natureza e leitos). Os arquivos brutos incluídos em <code>inst/extdata/</code> (<code>cadastro.csv</code>, <code>internacoes_2023.csv</code>, <code>internacoes_2024.csv</code>, <code>internacoes_2025.csv</code> e <code>LEIA-ME.txt</code>) vêm do material da disciplina, selecionados por sorteio.</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<p>Você pode instalar a versão <code>0.1.0</code> internacoes a partir do <a href="https://github.com/" class="external-link">GitHub</a> com o pacote <code>pak</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"AC-Diniz/tdr-projeto@v0.1.0"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="examplo">Examplo<a class="anchor" aria-label="anchor" href="#examplo"></a>
+</h2>
+<p>Esse é um exemplo rápido de um comando para carregar e acessar algumas informações do pacote</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://AC-Diniz.github.io/tdr-projeto/">internacoes</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"internacoes"</span><span class="op">)</span></span>
+<span><span class="va">internacoes</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">internacoes</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/gerar_resumo_categoria.html">gerar_resumo_categoria</a></span><span class="op">(</span><span class="va">internacoes</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="qualidade-testes-e-verificação">Qualidade, testes e verificação<a class="anchor" aria-label="anchor" href="#qualidade-testes-e-verifica%C3%A7%C3%A3o"></a>
+</h2>
+<p><strong>R CMD check:</strong> executado localmente por meio do <code>devtools::check()</code>e continuamente via GitHub Actions nas cinco configurações do workflow <code>check-standard</code>, encerrando sem erros e sem avisos.</p>
+<p><strong>Cobertura de testes:</strong> validada com <code>covr::package_coverage()</code>, alcançando <code>90.23256</code> de cobertura no pacote.</p>
+</div>
+<div class="section level2">
+<h2 id="declaração-do-uso-de-llms">Declaração do uso de LLMs<a class="anchor" aria-label="anchor" href="#declara%C3%A7%C3%A3o-do-uso-de-llms"></a>
+</h2>
+<p>O modelo Gemini foi utilizado para apoio ao longo do desenvolvimento do pacote: * Partes em que foi utilizado: estruturação inicial das funções e métodos S3, apoio na escrita dos testes com <code>testthat</code>, diagnóstico de falhas e <code>NOTEs</code> durante <code>devtools::test()</code> e <code>devtools:check()</code>, e configuração dos arquivos .yaml e .md.</p>
+<ul>
+<li>Como o resultado foi conferido em cada trecho: Cada trecho foi executado e revisado no rStudio, comparando com os valores de referência do <code>LEIA-ME.txt</code> nos testes automatizados, validado por <code>devtools::check()</code> e <code><a href="https://pkgdown.r-lib.org/reference/check_pkgdown.html" class="external-link">pkgdown::check_pkgdown()</a></code>, e verificado nas execuções do GitHub Actions e no site publicado</li>
+</ul>
+</div>
+</div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
@@ -83,7 +123,13 @@ Pacote R com dados simulados e funcoes para tratamento, conferencias e analise d
 </ul>
 </div>
 
-
+<div class="status-de-desenvolvimento">
+<h2 data-toc-skip>Status de desenvolvimento</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/AC-Diniz/tdr-projeto/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/AC-Diniz/tdr-projeto/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://github.com/AC-Diniz/tdr-projeto/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/AC-Diniz/tdr-projeto/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>
