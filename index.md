@@ -8,7 +8,7 @@ leitos). Os arquivos brutos incluídos em `inst/extdata/`
 `internacoes_2025.csv` e `LEIA-ME.txt`) vêm do material da disciplina,
 selecionados por sorteio.
 
-## Installation
+## Instalação
 
 Você pode instalar a versão `0.1.0` internacoes a partir do
 [GitHub](https://github.com/) com o pacote `pak`:
@@ -19,7 +19,7 @@ Você pode instalar a versão `0.1.0` internacoes a partir do
 pak::pak("AC-Diniz/tdr-projeto@v0.1.0")
 ```
 
-## Examplo
+## Exemplo
 
 Esse é um exemplo rápido de um comando para carregar e acessar algumas
 informações do pacote
