@@ -8,7 +8,7 @@
 
 O pacote `internacoes` lê, valida, organiza em formato *tidy* e calcula resumos descritivos sobre internações hospitalares mensais (2023 a 2025) e informações cadastrais de unidades de saúde (código, nome, natureza e leitos). Os arquivos brutos incluídos em `inst/extdata/` (`cadastro.csv`, `internacoes_2023.csv`, `internacoes_2024.csv`, `internacoes_2025.csv` e `LEIA-ME.txt`) vêm do material da disciplina, selecionados por sorteio.
 
-## Installation
+## Instalação
 
 Você pode instalar a versão `0.1.0` internacoes a partir do [GitHub](https://github.com/) com o pacote `pak`:
 
@@ -17,7 +17,7 @@ Você pode instalar a versão `0.1.0` internacoes a partir do [GitHub](https://g
 pak::pak("AC-Diniz/tdr-projeto@v0.1.0")
 ```
 
-## Examplo
+## Exemplo
 
 Esse é um exemplo rápido de um comando para carregar e acessar algumas informações do pacote
 
