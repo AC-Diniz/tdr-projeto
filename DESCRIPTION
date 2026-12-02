@@ -1,6 +1,6 @@
 Package: internacoes
 Title: Internacoes Hospitalares Mensais em Regiao de Saude (2023-2025)
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person(
     given = "Ananda Cristina",
